@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 
 
-ENTRY = """MILO LOCK: paste verbatim; swap [SCENE].
+ENTRY_TEXT = """MILO LOCK: paste verbatim; swap [SCENE].
 LOCK='Milo: round orange tabby, cream muzzle/chest/paws, 3 forehead stripes, nicked left ear, amber eyes, teal collar+bell; 2D gouache, teal rainy night, amber glow, wet-cobble reflections; no text/animals/drift.'
 PROMPT=[LOCK]+[shot/lens]+[action]+[emotion]+'prev last frame=first; match pose/light/rain.'
 SOUND: rain -14dB, 1 thunder, no voice (same purr/meow), hum 220Hz+glass tick, piano C-E-G, -16 LUFS.
@@ -11,10 +11,14 @@ SCENES: 1 WS rainy street, shakes rain, awning. 2 MS follows hum, splashes puddl
 QA: same cat/rain/hum/palette/lens? No=redo shot."""
 
 
+def write_entry(output_dir):
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY_TEXT, encoding="utf-8")
+
+
 def main():
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    write_entry(output_dir)
 
 
 if __name__ == "__main__":
